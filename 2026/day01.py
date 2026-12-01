@@ -1,4 +1,6 @@
 from collections import Counter
+from functools import reduce
+import operator
 
 
 def part1():
@@ -10,11 +12,13 @@ def part1():
         id = int(line)
         ids[id] += 1
 
-    result = 1
-    for id in sorted(ids, key=lambda x: ids[x], reverse=True)[:3]:
-        result *= id
-
-    print(result)
+    print(
+        reduce(
+            lambda acc, x: acc * x,
+            sorted(ids, key=lambda x: ids[x], reverse=True)[:3],
+            1,
+        )
+    )
 
 
 def part2():
@@ -26,14 +30,11 @@ def part2():
         id = int(line)
         ids[id] += 1
 
-    result = 1
-    for id in sorted(ids, key=lambda x: ids[x])[:3]:
-        result *= id
-
-    print(result)
+    print(reduce(operator.mul, sorted(ids, key=lambda x: ids[x])[:3], 1))
 
 
 def main():
+    # part1()
     part2()
 
 
